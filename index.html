@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THAKHIRA (ذخيرة) — Intelligent Digital Banking & Financial Planning</title>
+    <meta
+      name="description"
+      content="THAKHIRA (ذخيرة) helps you organize your income, automate salary allocations, manage budgets, and project future savings with clarity."
+    />
+    <meta property="og:title" content="THAKHIRA (ذخيرة) — Intelligent Digital Banking & Financial Planning" />
+    <meta
+      property="og:description"
+      content="THAKHIRA (ذخيرة) doesn't just show where your money goes. It helps you decide where your money should go."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var pref =
+            localStorage.getItem('thakhira_theme') ||
+            localStorage.getItem('spendguard_theme') ||
+            'system';
+          var sysDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = pref === 'dark' || (pref === 'system' && sysDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+
+          var lang = localStorage.getItem('thakhira_lang') === 'ar' ? 'ar' : 'en';
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          if (lang === 'ar') {
+            document.title = 'ذخيرة (THAKHIRA) — الخدمات المصرفية الرقمية والتخطيط المالي الذكي';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[var(--sg-bg)] text-[var(--sg-ink)] antialiased selection:bg-[#2563EB]/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

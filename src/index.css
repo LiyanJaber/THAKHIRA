@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-sg-bg: var(--sg-bg);
+  --color-sg-navy: #172B4D;
+  --color-sg-blue: #2563EB;
+  --color-sg-cyan: #20BBD6;
+  --color-sg-soft-blue: var(--sg-accent-soft);
+  --color-sg-ink: var(--sg-ink);
+  --color-sg-muted: var(--sg-muted);
+  --color-sg-success: #16A36A;
+  --color-sg-warning: #E6A23C;
+  --color-sg-error: #DC4C4C;
+}
+
+:root {
+  color-scheme: light;
+  --sg-bg: #F4F5F7;
+  --sg-nav: #FCFCFD;
+  --sg-card: #FAFBFD;
+  --sg-subtle: #ECEFF4;
+  --sg-hover: #EEF2F7;
+  --sg-input: #FCFDFE;
+  --sg-border: #DFE4EC;
+  --sg-border-strong: #CBD3DF;
+  --sg-ink: #172033;
+  --sg-ink-secondary: #475569;
+  --sg-muted: #64748B;
+  --sg-brand-navy: #172B4D;
+  --sg-brand-navy-hover: #0F1E38;
+  --sg-accent: #2563EB;
+  --sg-accent-hover: #1D4ED8;
+  --sg-accent-soft: #E9F2FF;
+  --sg-accent-ink: #1D4ED8;
+  --sg-chart-grid: #E2E8F0;
+  --sg-chart-tick: #64748B;
+  --sg-tooltip-bg: #FAFBFD;
+  --sg-tooltip-border: #DFE4EC;
+}
+
+.dark {
+  color-scheme: dark;
+  --sg-bg: #0C1322;
+  --sg-nav: #111A2D;
+  --sg-card: #152036;
+  --sg-subtle: #1B2842;
+  --sg-hover: #1E2D4A;
+  --sg-input: #10192B;
+  --sg-border: #253451;
+  --sg-border-strong: #324468;
+  --sg-ink: #E2E8F0;
+  --sg-ink-secondary: #B4C1D4;
+  --sg-muted: #8B9BB2;
+  --sg-brand-navy: #1E3358;
+  --sg-brand-navy-hover: #253E6B;
+  --sg-accent: #3B82F6;
+  --sg-accent-hover: #2563EB;
+  --sg-accent-soft: #1A2F55;
+  --sg-accent-ink: #93C5FD;
+  --sg-chart-grid: #243352;
+  --sg-chart-tick: #94A3B8;
+  --sg-tooltip-bg: #18253E;
+  --sg-tooltip-border: #2D3F61;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--sg-bg);
+    color: var(--sg-ink);
+  }
+
+  html:lang(ar) {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    background-color: var(--sg-bg);
+    color: var(--sg-ink);
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  input, select, textarea {
+    color: var(--sg-ink);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    background-color: var(--sg-input);
+    border-color: var(--sg-border-strong);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--sg-muted);
+    opacity: 0.85;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  [dir="rtl"] body {
+    letter-spacing: 0;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep monetary & technical LTR sequences clean inside RTL */
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Subtle clean scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sg-border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sg-muted);
+}
+
+/* Seamless compositor-only aurora drift for THAKHIRA homepage */
+@keyframes thakhira-drift-a {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(4%, -3%, 0) scale(1.06) rotate(4deg);
+  }
+  66% {
+    transform: translate3d(-3%, 4%, 0) scale(0.96) rotate(-3deg);
+  }
+}
+
+@keyframes thakhira-drift-b {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(1.08) rotate(-5deg);
+  }
+}
+
+@keyframes thakhira-drift-c {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(3%, 5%, 0) scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.thakhira-aurora-a {
+  animation: thakhira-drift-a 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.thakhira-aurora-b {
+  animation: thakhira-drift-b 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.thakhira-aurora-c {
+  animation: thakhira-drift-c 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thakhira-aurora-a,
+  .thakhira-aurora-b,
+  .thakhira-aurora-c {
+    animation: none !important;
+    transform: none !important;
+  }
+}

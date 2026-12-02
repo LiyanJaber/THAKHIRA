@@ -1,0 +1,6 @@
+{
+  "name": "THAKHIRA (ذخيرة)",
+  "description": "THAKHIRA (ذخيرة) — AI-powered digital banking and personal financial management platform for intelligent salary allocation, budgeting, and future savings forecasting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

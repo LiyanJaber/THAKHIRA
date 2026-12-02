@@ -1,0 +1,908 @@
+# SPENDGUARD — COMPLETE FULL-STACK PRODUCT DEVELOPMENT
+
+Act as an expert fintech product designer, senior full-stack software engineer, database architect, cybersecurity engineer, and AI engineer.
+
+Build a complete, functional, secure, production-quality web application called **SpendGuard**.
+
+Do not build a static prototype or a frontend-only demonstration. Build a complete application with a functional frontend, backend, database, authentication, AI-powered financial recommendations, data processing, and persistent storage.
+
+The finished product should look and feel like a sophisticated digital banking startup that could realistically be presented to potential customers and investors.
+
+# 1. PRODUCT OVERVIEW
+
+SpendGuard is an AI-powered digital banking and personal financial management platform.
+
+Its purpose is to help individuals organize their income, manage their spending, make informed financial decisions, and improve their long-term financial position.
+
+The platform combines digital banking functionality with intelligent personal financial planning.
+
+Users can receive simulated salary deposits, bonuses, commissions, and additional income into their SpendGuard account.
+
+The platform then analyzes their financial situation and helps them distribute their money intelligently.
+
+The central concept:
+
+**SpendGuard doesn't just show users where their money goes. It helps them decide where their money should go.**
+
+The platform must support:
+- Salary and additional income management.
+- Multiple currencies and country selection.
+- Digital banking accounts.
+- Income and expense tracking.
+- AI-generated personalized budgeting.
+- User-controlled budgeting.
+- Automatic allocation proposals.
+- Savings accounts and goals.
+- Future financial projections.
+- Spending monitoring and alerts.
+- Financial analytics.
+- Personalized financial assistance.
+
+All financial features must work using real application logic and persistent database records.
+
+For the initial version, implement a simulated banking environment. Do not claim that real bank transfers or salary integrations are operational without actual authorized banking integrations.
+
+# 2. DESIGN AND USER EXPERIENCE — HIGHEST PRIORITY
+
+The application must have exceptional UI/UX quality.
+
+I do not want a generic AI-generated dashboard, a basic banking template, or a visually repetitive interface.
+
+The application must look like a professionally designed fintech product.
+
+## Design direction
+
+Use a sophisticated light theme as the primary design.
+
+Suggested palette:
+- Background: #F7F9FC
+- Main navy: #172B4D
+- Primary blue: #2563EB
+- Cyan accent: #20BBD6
+- Soft blue: #EAF3FF
+- White: #FFFFFF
+- Main text: #172033
+- Secondary text: #718096
+- Success: #16A36A
+- Warning: #E6A23C
+- Error: #DC4C4C
+
+These are starting guidelines, not rigid restrictions. Use good visual judgment.
+
+## Interface requirements
+
+1. Create a clean, modern sidebar navigation on desktop.
+2. Use a responsive navigation system on mobile.
+3. Create a polished top navigation bar with profile, notifications, and quick actions.
+4. Use consistent spacing, typography, icons, border radiuses, and shadows.
+5. Use charts only where they communicate useful information.
+6. Avoid excessive cards and unnecessary decorative elements.
+7. Use subtle transitions and animations.
+8. Make buttons, forms, menus, and interactive components consistent.
+9. Include loading states, empty states, success messages, and error messages.
+10. Use clear labels and helpful explanations.
+
+The interface must be intuitive enough that someone using it for the first time can understand where everything is.
+
+Do not overwhelm users with too much financial information at once.
+
+Use progressive disclosure: show the most important financial information first and place advanced options in appropriate sections.
+
+Use a consistent professional font such as Inter or Manrope.
+
+Use Lucide icons rather than emojis for navigation and interface controls.
+
+Create attractive charts using Recharts.
+
+Do not use excessive gradients, glassmorphism, oversized headings, unnecessary animations, or generic AI-looking layouts.
+
+# 3. USER REGISTRATION AND ONBOARDING
+
+Create a complete authentication and onboarding process.
+
+## Registration
+
+Users must be able to:
+- Create an account using their email and password.
+- Log in.
+- Log out.
+- Reset their password.
+- Access their own financial dashboard.
+- Update their profile.
+- Change their password.
+
+Use secure authentication.
+
+## Financial onboarding
+
+After registration, guide users through a simple multi-step onboarding process.
+
+Do not place every question on one overwhelming screen.
+
+Step 1: Personal preferences
+- Full name.
+- Country.
+- Preferred currency.
+- Language preference.
+- Monthly or weekly budgeting preference.
+
+Step 2: Income information
+- Monthly salary.
+- Salary payment frequency.
+- Expected salary date.
+- Additional income.
+- Bonuses.
+- Freelance income.
+- Other income sources.
+
+Step 3: Financial obligations
+- Rent or housing.
+- Electricity and water.
+- Internet and phone.
+- Transportation.
+- Installments.
+- Loan payments.
+- Other recurring expenses.
+
+Step 4: Financial goals
+- Emergency fund.
+- Travel.
+- Car purchase.
+- Education.
+- Technology purchases.
+- Debt repayment.
+- Custom financial goals.
+
+Step 5: Current financial situation
+- Current savings.
+- Existing account balance.
+- Optional starting transaction history.
+- Existing debts and installments.
+
+Allow users to skip optional information and complete their profile later.
+
+Use validation and helpful explanations throughout onboarding.
+
+# 4. DIGITAL BANKING SYSTEM
+
+Create a simulated digital banking environment.
+
+Each registered user should have an individual account.
+
+## Main account
+
+Display:
+- Available balance.
+- Total account balance.
+- Incoming income.
+- Outgoing expenses.
+- Recent transactions.
+- Account identifier.
+- Selected currency.
+
+## Income management
+
+Allow users to record:
+- Monthly salary.
+- Bonuses.
+- Commissions.
+- Freelance income.
+- Other deposits.
+
+Create an incoming transaction when income is recorded.
+
+The application should support recurring salary entries and simulate incoming salary deposits.
+
+When a salary is received, trigger the salary allocation workflow.
+
+## Transactions
+
+Users must be able to:
+- Add income.
+- Add expenses.
+- Edit transactions.
+- Delete transactions where appropriate.
+- Categorize transactions.
+- Search transactions.
+- Filter by category.
+- Filter by date.
+- View transaction details.
+
+Every transaction must be saved in the database.
+
+## Digital debit card
+
+Create a simulated debit card interface.
+
+Allow users to:
+- View their card.
+- Freeze and unfreeze the simulated card.
+- Set spending limits.
+- View card transaction history.
+
+Never store real card numbers, CVVs, PINs, or sensitive payment credentials.
+
+## Transfers
+
+Allow users to simulate transfers:
+- Between their main account and savings pots.
+- Between their own internal accounts.
+- To simulated external beneficiaries.
+
+All simulated transfers must update the relevant balances and transaction records consistently.
+
+Clearly label simulated transactions.
+
+# 5. THE SIGNATURE FEATURE: INTELLIGENT SALARY ALLOCATION
+
+This is one of the most important features in SpendGuard.
+
+When a salary or other income arrives, the system should analyze the user's financial profile and generate a personalized allocation proposal.
+
+Example:
+
+A user receives a salary of 1,500.
+
+SpendGuard analyzes:
+- Existing spending history.
+- Monthly income.
+- Rent and fixed expenses.
+- Upcoming bills.
+- Installments.
+- Recurring payments.
+- Savings goals.
+- Emergency fund.
+- User-defined priorities.
+
+It then generates a recommended allocation.
+
+Example:
+
+| Category | Suggested amount |
+|---|---:|
+| Essential expenses | 650 |
+| Personal spending | 250 |
+| Savings | 300 |
+| Emergency fund | 150 |
+| Future goals | 150 |
+| Total | 1,500 |
+
+These numbers are illustrative. Actual recommendations must be calculated using the user's financial information.
+
+## Allocation workflow
+
+1. Detect or record the incoming salary.
+2. Analyze financial obligations.
+3. Calculate the available income after obligations.
+4. Generate the recommended allocation.
+5. Show the allocation in an attractive visual interface.
+6. Explain why each amount was recommended.
+7. Allow the user to edit the proposal.
+8. Allow the user to approve or reject it.
+9. Execute the approved allocation within the simulated banking environment.
+10. Save all allocation records.
+
+Never automatically transfer money without the required user authorization.
+
+Do not allocate the same money twice.
+
+The system must always account for available balances, existing commitments, and minimum balance constraints.
+
+# 6. TWO BUDGETING APPROACHES
+
+Both approaches must be fully functional.
+
+## A. AI-RECOMMENDED BUDGET
+
+The AI analyzes:
+- Previous spending.
+- Income.
+- Spending patterns.
+- Fixed expenses.
+- Financial goals.
+- Upcoming obligations.
+- Essential and discretionary expenses.
+- Historical category averages.
+
+It generates personalized category budgets.
+
+For example:
+
+- Housing.
+- Food.
+- Transportation.
+- Shopping.
+- Entertainment.
+- Healthcare.
+- Subscriptions.
+- Savings.
+- Emergency fund.
+- Other categories.
+
+Display recommended amounts and percentages.
+
+For each recommendation, explain the reasoning.
+
+Example:
+
+"Your restaurant spending has increased by 28% over the last three months. Reducing your monthly restaurant budget by 40 could increase your potential annual savings by 480."
+
+Recommendations must use actual recorded data whenever available.
+
+Do not invent transaction history or claim that the AI has analyzed information that does not exist.
+
+If there is insufficient historical data, explain that the initial recommendations are based on the user's declared financial information and will improve as transaction history grows.
+
+## B. USER-CONTROLLED BUDGET
+
+Users must be able to create their own budgets.
+
+Allow them to:
+- Choose spending categories.
+- Set monthly limits.
+- Set weekly limits.
+- Allocate money to each category.
+- Set savings targets.
+- Change allocations.
+- Prioritize specific categories.
+
+The system should monitor spending against their limits.
+
+## C. PLAN COMPARISON
+
+Create an attractive comparison screen.
+
+Show:
+- AI-recommended allocations.
+- User-selected allocations.
+- Differences between the plans.
+- Expected monthly savings.
+- Expected yearly savings.
+- Spending allowances.
+- Financial goal progress.
+
+Allow users to:
+- Choose the AI plan.
+- Choose their own plan.
+- Combine AI recommendations with personal preferences.
+- Edit individual category allocations.
+- Switch between plans.
+
+When the user changes an allocation, immediately recalculate the totals and financial projections.
+
+# 7. FUTURE SAVINGS SIMULATOR
+
+Build a fully functional financial forecasting system.
+
+This is another signature feature.
+
+Show two financial scenarios:
+
+1. Current spending habits.
+2. Following the AI-recommended plan.
+
+Calculate projected savings over:
+- 3 months.
+- 6 months.
+- 1 year.
+- 3 years.
+- 5 years.
+
+Use interactive line charts and clear financial summaries.
+
+Example:
+
+Current monthly savings: 150.
+
+AI-recommended monthly savings: 350.
+
+After 12 months:
+- Current habits: 1,800.
+- AI plan: 4,200.
+- Potential additional savings: 2,400.
+
+These are illustrative calculations.
+
+The simulator must use the actual user's income, expenses, savings, and budget allocations.
+
+Account for income changes, recurring obligations, and planned expenses when available.
+
+Make it possible to compare scenarios side by side.
+
+Label projections as estimates, not guaranteed results.
+
+# 8. ADDITIONAL FINANCIAL FEATURES
+
+Implement all the following features.
+
+## A. Safe-to-Spend Calculator
+
+Calculate how much the user can comfortably spend.
+
+Consider:
+- Available balance.
+- Remaining monthly budget.
+- Upcoming bills.
+- Savings commitments.
+- Recurring payments.
+- Financial goals.
+
+Display:
+- Safe-to-spend today.
+- Suggested weekly allowance.
+- Remaining monthly discretionary budget.
+
+Make the calculations transparent.
+
+## B. Smart Spending Alerts
+
+Generate alerts when:
+- A category approaches its budget limit.
+- A category exceeds its budget.
+- Spending increases significantly.
+- Unusual transactions are recorded.
+- Recurring payments are approaching.
+- A savings goal is falling behind.
+- The user's balance may be insufficient for upcoming obligations.
+
+Use understandable explanations and allow users to mark alerts as read.
+
+## C. Savings Goals
+
+Allow users to create multiple goals.
+
+Examples:
+- Travel.
+- Buy a car.
+- Buy a laptop.
+- Emergency fund.
+- Education.
+
+For each goal, display:
+- Target amount.
+- Current saved amount.
+- Target date.
+- Monthly contribution required.
+- Progress percentage.
+- Estimated completion date.
+
+Allow users to add contributions and withdraw funds in the simulated environment.
+
+## D. Subscription Tracker
+
+Allow users to record subscriptions.
+
+Include:
+- Subscription name.
+- Amount.
+- Billing frequency.
+- Next payment date.
+- Category.
+
+Calculate monthly and annual subscription costs.
+
+Highlight upcoming renewals and unusually expensive recurring subscriptions.
+
+## E. What-If Financial Simulator
+
+Allow users to change hypothetical financial conditions.
+
+Examples:
+- Salary increases by 15%.
+- Shopping expenses decrease by 100.
+- Receive a bonus of 500.
+- Rent increases by 200.
+- Increase monthly savings by 10%.
+
+Update all calculations and charts immediately.
+
+Do not modify actual financial records when users test hypothetical scenarios.
+
+## F. Ask SpendGuard
+
+Build an AI-powered financial assistant.
+
+It should answer questions using the user's actual financial profile and transaction data.
+
+Example questions:
+- Why did my expenses increase?
+- Which category should I reduce?
+- Can I afford a purchase of 300?
+- How can I save 2,000 in six months?
+- How much do I spend on subscriptions?
+- What would happen if I received a salary increase?
+
+The assistant should:
+- Give personalized responses.
+- Explain its calculations.
+- Reference relevant financial information.
+- Avoid inventing financial data.
+- Clearly distinguish estimates from confirmed information.
+
+Do not give guaranteed investment returns or professional financial advice.
+
+## G. Bonus Allocation
+
+When users receive bonuses, commissions, or additional income, generate a separate allocation proposal.
+
+Consider:
+- Outstanding obligations.
+- Savings goals.
+- Emergency funds.
+- Debt repayment.
+- Discretionary spending.
+
+Allow the user to approve or edit the allocation.
+
+## H. Debt and Installment Management
+
+Allow users to record:
+- Outstanding balance.
+- Monthly installment.
+- Interest rate, if applicable.
+- Payment due date.
+- Remaining installments.
+
+Display repayment progress and upcoming payments.
+
+Do not assume all debts have the same repayment conditions.
+
+## I. Financial Health Score
+
+Create an understandable financial score based on:
+- Savings rate.
+- Budget adherence.
+- Emergency savings.
+- Spending consistency.
+- Recurring financial commitments.
+- Progress toward financial goals.
+
+Explain how the score is calculated.
+
+Do not use the score as a credit score or imply that it determines creditworthiness.
+
+## J. Spending Calendar
+
+Create a calendar showing:
+- Salary dates.
+- Upcoming bills.
+- Installments.
+- Subscription renewals.
+- Planned expenses.
+- Savings contributions.
+
+## K. Monthly Financial Comparison
+
+Allow users to compare:
+- Current month versus previous month.
+- Category spending.
+- Total income.
+- Total expenses.
+- Savings.
+- Budget adherence.
+- Changes in spending patterns.
+
+# 9. AI IMPLEMENTATION
+
+Use Gemini as the AI service where available.
+
+The AI must provide meaningful financial recommendations, not merely generic chatbot responses.
+
+Implement a hybrid system:
+
+1. Deterministic financial calculations for balances, budgets, transfers, forecasts, and percentages.
+2. Data analysis to identify spending patterns and unusual changes.
+3. Gemini-generated explanations and personalized recommendations.
+4. Validation of AI outputs before displaying or applying them.
+
+The AI must never independently modify financial balances or execute transfers.
+
+All financial operations must be handled by validated backend business logic.
+
+Use structured JSON responses for recommendations.
+
+Validate all AI-generated category amounts against:
+- Total available income.
+- Essential obligations.
+- Existing allocations.
+- User constraints.
+
+Provide a deterministic fallback if the AI service is unavailable.
+
+Keep API keys on the server side. Never expose secret keys in frontend code.
+
+# 10. DATABASE AND BACKEND ARCHITECTURE
+
+Use Supabase with PostgreSQL for:
+- Authentication.
+- Database.
+- User profiles.
+- Persistent financial information.
+- Secure data access.
+
+Use React with TypeScript for the frontend.
+
+Use Tailwind CSS for styling.
+
+Use Recharts for visualizations.
+
+Use server-side functions or a secure backend API for sensitive operations and Gemini API calls.
+
+If the available development environment cannot provision Supabase automatically, generate the complete SQL schema, migrations, backend functions, environment configuration, and setup instructions. Do not silently replace a real database with local storage.
+
+## Required database tables
+
+Design an appropriate relational database containing at least:
+
+1. profiles
+2. bank_accounts
+3. transactions
+4. income_sources
+5. recurring_income
+6. budgets
+7. budget_categories
+8. budget_allocations
+9. savings_goals
+10. savings_contributions
+11. subscriptions
+12. bills
+13. debts
+14. salary_allocations
+15. financial_alerts
+16. financial_insights
+17. financial_scenarios
+18. notifications
+19. user_preferences
+
+Include:
+- Primary keys.
+- Foreign keys.
+- Appropriate data types.
+- Timestamps.
+- Indexes.
+- Constraints.
+- Ownership relationships.
+- Appropriate transaction and financial data validation.
+
+Use numeric decimal types for monetary values, never floating-point database columns for money.
+
+All records containing personal financial data must be linked to their authenticated owner.
+
+# 11. SECURITY AND PRIVACY — NON-NEGOTIABLE
+
+Treat all financial information as highly confidential.
+
+Implement security throughout the frontend, backend and database.
+
+Requirements:
+
+1. Use Supabase Auth or equivalent secure authentication.
+2. Never store passwords in plain text.
+3. Use Row Level Security (RLS) on every user-owned financial table.
+4. Users must only access their own records.
+5. Validate authorization on the server, not just in the frontend.
+6. Validate all user inputs.
+7. Use parameterized database operations.
+8. Protect against SQL injection and cross-site scripting.
+9. Secure API endpoints.
+10. Apply rate limits to sensitive and AI-powered endpoints where supported.
+11. Keep API keys and secrets in server-side environment variables.
+12. Never commit secrets to source code or expose them to browser clients.
+13. Use secure session management.
+14. Prevent users from changing account balances through unauthorized requests.
+15. Implement server-side authorization for transfers and allocations.
+16. Use database transactions for financial operations.
+17. Prevent duplicate salary deposits and duplicate transfers using unique transaction references and idempotency controls.
+18. Maintain transaction records and an audit trail for important financial operations.
+19. Do not store real debit card credentials, CVVs, PINs, or banking passwords.
+20. Clearly explain what information is collected and why.
+
+Financial transactions must be processed atomically to prevent inconsistent balances.
+
+Do not allow one user to retrieve another user's transactions by changing an ID in a request.
+
+Do not rely on hidden frontend buttons as a security measure.
+
+Use HTTPS in deployment.
+
+Provide secure logout and session expiration handling.
+
+Do not claim compliance with banking regulations, PCI DSS, or other certifications unless actually implemented and verified.
+
+# 12. USER SETTINGS
+
+Allow users to change:
+- Name and profile information.
+- Country.
+- Currency.
+- Language.
+- Budgeting frequency.
+- Financial priorities.
+- Notification preferences.
+- Password.
+- AI recommendation preferences.
+
+Support multiple currencies.
+
+Use the correct currency symbols and locale-aware formatting.
+
+Do not assume every user uses USD.
+
+Never add different currencies together without a valid conversion rate.
+
+If currency conversion is implemented, identify the exchange rate source and date.
+
+Changing the display currency must not silently alter the original stored transaction amounts.
+
+# 13. REQUIRED APPLICATION PAGES
+
+Create the following complete pages:
+
+1. Login.
+2. Registration.
+3. Onboarding.
+4. Main Dashboard.
+5. My Banking.
+6. Transactions.
+7. Income Management.
+8. AI Money Manager.
+9. Custom Budget Planner.
+10. Budget Comparison.
+11. Future Savings Simulator.
+12. Savings Goals.
+13. Subscriptions.
+14. Bills and Installments.
+15. Ask SpendGuard.
+16. Financial Reports.
+17. Spending Calendar.
+18. Settings and Profile.
+
+Organize these pages into a clear, intuitive navigation system.
+
+Do not make the navigation overwhelming.
+
+Use logical groupings and sensible page hierarchy.
+
+# 14. DASHBOARD DESIGN
+
+The dashboard is the most important screen.
+
+Prioritize these elements:
+
+- Personalized greeting.
+- Total account balance.
+- Monthly income.
+- Monthly expenses.
+- Current savings.
+- Safe-to-spend amount.
+- Budget progress.
+- Recent transactions.
+- Upcoming bills.
+- Savings goal progress.
+- AI financial insights.
+- Quick actions.
+
+Include a useful financial overview chart.
+
+Use appropriate visual hierarchy.
+
+The user should understand their financial situation within seconds of opening the application.
+
+# 15. FUNCTIONALITY AND QUALITY REQUIREMENTS
+
+Every visible control must work.
+
+Do not create:
+- Buttons without actions.
+- Fake navigation links.
+- Static charts pretending to display live data.
+- Forms that do not save.
+- Fake authentication.
+- Hardcoded balances that never update.
+- Recommendations unrelated to actual user data.
+
+Implement:
+- Form validation.
+- Loading indicators.
+- Error handling.
+- Confirmation dialogs for important operations.
+- Empty states.
+- Success feedback.
+- Responsive layouts.
+- Accessible labels.
+- Persistent data storage.
+
+Use reusable components and a clean code architecture.
+
+Use TypeScript types and interfaces.
+
+Keep frontend, backend, database and financial business logic organized.
+
+# 16. TESTING AND VALIDATION
+
+Test the complete user journey.
+
+At minimum, verify:
+
+1. Registration and login work.
+2. Onboarding saves financial information.
+3. Users can select a country and currency.
+4. Income can be recorded.
+5. Salary deposits create transactions.
+6. Salary allocation calculates correctly.
+7. Users can approve allocations.
+8. Account balances update correctly.
+9. Expenses can be added and categorized.
+10. AI recommendations use available user data.
+11. Custom budgets work.
+12. Budget comparisons calculate correctly.
+13. Future savings forecasts update.
+14. Savings goals track contributions.
+15. Recurring payments are displayed correctly.
+16. Smart alerts are generated.
+17. The What-If simulator does not modify actual financial records.
+18. Users cannot access another user's financial records.
+19. Invalid transactions are rejected.
+20. The application works on desktop, tablet and mobile.
+
+Include realistic sample/demo data for demonstration, clearly separated from real user data.
+
+# 17. DEVELOPMENT DOCUMENTATION
+
+Create a professional README that explains:
+
+- Product overview.
+- Main features.
+- Technologies used.
+- Architecture.
+- Database structure.
+- Authentication.
+- AI implementation.
+- Environment variables.
+- Installation instructions.
+- Local development.
+- Database setup.
+- Deployment instructions.
+- Testing procedures.
+- Security considerations.
+- Current limitations.
+
+Document the main AI development prompts and meaningful debugging and refinement steps separately in a development log.
+
+Do not fabricate development history or claim that tests passed unless they were actually executed.
+
+# 18. FINAL DEVELOPMENT INSTRUCTIONS
+
+Follow this development order:
+
+PHASE 1: Establish the architecture, design system, project structure, and database schema.
+
+PHASE 2: Implement authentication, onboarding, user profiles, and secure database access.
+
+PHASE 3: Build the main banking system, income, transactions, and account balances.
+
+PHASE 4: Implement salary allocation, AI budgeting, custom budgeting, and budget comparison.
+
+PHASE 5: Implement savings forecasts, savings goals, subscriptions, bills, and financial analytics.
+
+PHASE 6: Implement Ask SpendGuard, smart alerts, financial insights, and the What-If simulator.
+
+PHASE 7: Complete responsive design, security checks, error handling, and testing.
+
+Do not stop after generating the initial dashboard.
+
+Do not replace backend functionality with frontend simulations.
+
+Do not remove features simply because the project is large. Build in manageable stages while preserving the complete product architecture.
+
+If a feature requires an external service that is not configured, implement its secure integration structure and clearly identify the required setup instead of pretending it works.
+
+Before finishing, verify that the frontend, backend, database, and all critical user journeys work together.
+
+The final result should be a beautiful, easy-to-use, secure, fully functional digital banking and AI financial management platform.
+
+**FINAL PRODUCT PRINCIPLE:**
+
+SpendGuard should make managing money feel simple, intelligent, and effortless.
+
+A user should be able to receive their salary, understand how their money is allocated, control their spending, track their goals, and see their financial future without navigating a complicated application.
